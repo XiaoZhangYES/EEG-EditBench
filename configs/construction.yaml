@@ -1,0 +1,18 @@
+paths:
+  prompts: prompts
+  source_images: data/images
+  output: outputs/dataset_build
+
+models:
+  understanding: null
+  image_editing: null
+
+generation:
+  seed: 0
+  inference_steps: 4
+  guidance_scale: 1.0
+  max_sequence_length: 512
+  text_encoder_output_layers: [9, 18, 27]
+
+quality_control:
+  human_review_overrides_model_review: true

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=0.2">
+  <meta charset="utf-8">
+  <meta name="description" content="EEG-EditBench: Probing Visual Information in EEG–Image Retrieval Models with Controlled Image Edits">
+  <meta name="keywords" content="EEG, visual decoding, image retrieval, benchmark, controlled image editing">
+  <title>EEG-EditBench: Probing Visual Information in EEG–Image Retrieval Models with Controlled Image Edits</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu"></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">EEG-EditBench: Probing Visual Information in EEG–Image Retrieval Models with Controlled Image Edits</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Kaifan Zhang<sup>1</sup>,</span>
+            <span class="author-block">Lihuo He<sup>1,*</sup>,</span>
+            <span class="author-block">Yuqi Ji<sup>1</sup>,</span>
+            <span class="author-block">Junjie Ke<sup>2</sup>,</span>
+            <span class="author-block">Lukun Wu<sup>1</sup>,</span>
+            <span class="author-block">Tianhao You<sup>3</sup>,</span>
+            <span class="author-block">Xinbo Gao<sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>School of Electronic Engineering, Xidian University, Xi'an, China</span><br>
+            <span class="author-block"><sup>2</sup>School of Software, Tsinghua University, Beijing, China</span><br>
+            <span class="author-block"><sup>3</sup>Chongqing University of Posts and Telecommunications, Chongqing, China</span><br>
+            <span class="author-block"><sup>*</sup>Corresponding author</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2607.27857" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark" aria-label="EEG-EditBench paper on arXiv">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/XiaoZhangYES/EEG-EditBench" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark" aria-label="EEG-EditBench code on GitHub">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/xiaozgg/EEG-EditBench" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Dataset</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://osf.io/3jk45/" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-brain"></i></span>
+                  <span>EEG Data</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img id="teaser" width="100%" src="./static/images/teaser.png" alt="Overview of EEG-EditBench">
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h4 class="subtitle has-text-centered">
+        <span class="content has-text-justified">
+          This work presents <b>EEG-EditBench</b>. Beyond 200-way retrieval, it asks a more direct question: can EEG-to-image models distinguish the viewed image from an edited version in which only one visual element has been changed?
+        </span>
+      </h4>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent EEG-to-image retrieval models have achieved strong performance in identifying viewed images from semantically diverse candidates. Yet such success does not reveal what visual information supports the match. A model may readily identify a cheetah among tools, plants, and vehicles, but can it still distinguish the viewed cheetah from the same scene with the cheetah replaced by a dog? Motivated by this question, we introduce EEG-EditBench, a diagnostic benchmark that examines this question through controlled edits of object identity, attributes, background, and object presence. Built from the 200 THINGS-EEG2 test images, EEG-EditBench contains 2,137 quality-controlled edits and evaluates eight representative EEG visual decoding models. Our results show that strong standard retrieval does not consistently transfer to edit-based evaluation, with fine-grained attribute changes presenting the greatest challenge. EEG-EditBench reveals model behavior hidden by aggregate retrieval accuracy and provides a controlled basis for studying what visual information EEG–image models preserve. The code and complete dataset are available through the project repository.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small" style="margin-top: 30px; padding-top: 0;">
+  <h2 class="title is-4" style="text-align: center;">Controlled Comparisons on <span style="color: #4FACFA;">Object Identity</span></h2>
+  <div class="hero-body">
+    <div class="container">
+      <div id="identity-carousel" class="carousel results-carousel">
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original: Cart</div><img src="./static/images/gallery/identity/cart/original.jpg" width="100%" alt="Original cart"></div>
+          <div class="image-container"><div class="caption">Near: Golf cart</div><img src="./static/images/gallery/identity/cart/near.png" width="100%" alt="Cart replaced by a golf cart"></div>
+          <div class="image-container"><div class="caption">Medium: Sled</div><img src="./static/images/gallery/identity/cart/medium.png" width="100%" alt="Cart replaced by a sled"></div>
+          <div class="image-container"><div class="caption">Far: Bench</div><img src="./static/images/gallery/identity/cart/far.png" width="100%" alt="Cart replaced by a bench"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original: Fruit</div><img src="./static/images/gallery/identity/fruit/original.jpg" width="100%" alt="Original fruit"></div>
+          <div class="image-container"><div class="caption">Near: Coconut</div><img src="./static/images/gallery/identity/fruit/near.png" width="100%" alt="Fruit replaced by a coconut"></div>
+          <div class="image-container"><div class="caption">Medium: Cheese</div><img src="./static/images/gallery/identity/fruit/medium.png" width="100%" alt="Fruit replaced by cheese"></div>
+          <div class="image-container"><div class="caption">Far: Basketball</div><img src="./static/images/gallery/identity/fruit/far.png" width="100%" alt="Fruit replaced by a basketball"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original: Seagull</div><img src="./static/images/gallery/identity/seagull/original.jpg" width="100%" alt="Original seagull"></div>
+          <div class="image-container"><div class="caption">Near: Eagle</div><img src="./static/images/gallery/identity/seagull/near.png" width="100%" alt="Seagull replaced by an eagle"></div>
+          <div class="image-container"><div class="caption">Medium: Crab</div><img src="./static/images/gallery/identity/seagull/medium.png" width="100%" alt="Seagull replaced by a crab"></div>
+          <div class="image-container"><div class="caption">Far: Bike</div><img src="./static/images/gallery/identity/seagull/far.png" width="100%" alt="Seagull replaced by a bike"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original: Pear</div><img src="./static/images/gallery/identity/pear/original.jpg" width="100%" alt="Original pear"></div>
+          <div class="image-container"><div class="caption">Near: Orange</div><img src="./static/images/gallery/identity/pear/near.png" width="100%" alt="Pear replaced by an orange"></div>
+          <div class="image-container"><div class="caption">Medium: Strawberry</div><img src="./static/images/gallery/identity/pear/medium.png" width="100%" alt="Pear replaced by a strawberry"></div>
+          <div class="image-container"><div class="caption">Far: Bottle opener</div><img src="./static/images/gallery/identity/pear/far.png" width="100%" alt="Pear replaced by a bottle opener"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small" style="margin-top: 30px; padding-top: 0;">
+  <h2 class="title is-4" style="text-align: center;">Controlled Comparisons across <span style="color: #4FACFA;">Edit Types</span></h2>
+  <div class="hero-body">
+    <div class="container">
+      <div id="factor-carousel" class="carousel results-carousel">
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original</div><img src="./static/images/gallery/factors/aircraft_carrier/original.jpg" width="100%" alt="Original aircraft carrier"></div>
+          <div class="image-container"><div class="caption">Attribute: Camouflage</div><img src="./static/images/gallery/factors/aircraft_carrier/attribute.png" width="100%" alt="Aircraft carrier with a camouflage pattern"></div>
+          <div class="image-container"><div class="caption">Background: Harbor</div><img src="./static/images/gallery/factors/aircraft_carrier/background.png" width="100%" alt="Aircraft carrier at a harbor dock"></div>
+          <div class="image-container"><div class="caption">Object Removal</div><img src="./static/images/gallery/factors/aircraft_carrier/removal.png" width="100%" alt="Scene with the aircraft carrier removed"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original</div><img src="./static/images/gallery/factors/egg/original.jpg" width="100%" alt="Original egg"></div>
+          <div class="image-container"><div class="caption">Attribute: Light blue</div><img src="./static/images/gallery/factors/egg/attribute.png" width="100%" alt="Egg edited to light blue"></div>
+          <div class="image-container"><div class="caption">Background: Kitchen</div><img src="./static/images/gallery/factors/egg/background.png" width="100%" alt="Egg on a kitchen countertop"></div>
+          <div class="image-container"><div class="caption">Object Removal</div><img src="./static/images/gallery/factors/egg/removal.png" width="100%" alt="Scene with the egg removed"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original</div><img src="./static/images/gallery/factors/manatee/original.jpg" width="100%" alt="Original manatee"></div>
+          <div class="image-container"><div class="caption">Attribute: Turquoise</div><img src="./static/images/gallery/factors/manatee/attribute.png" width="100%" alt="Manatee edited to bright turquoise"></div>
+          <div class="image-container"><div class="caption">Background: Coral reef</div><img src="./static/images/gallery/factors/manatee/background.png" width="100%" alt="Manatee in a coral reef"></div>
+          <div class="image-container"><div class="caption">Object Removal</div><img src="./static/images/gallery/factors/manatee/removal.png" width="100%" alt="Scene with the manatee removed"></div>
+        </div>
+
+        <div class="gif-grid">
+          <div class="image-container"><div class="caption">Original</div><img src="./static/images/gallery/factors/robot/original.jpg" width="100%" alt="Original robot"></div>
+          <div class="image-container"><div class="caption">Attribute: Red joints</div><img src="./static/images/gallery/factors/robot/attribute.png" width="100%" alt="Robot with red joints"></div>
+          <div class="image-container"><div class="caption">Background: Museum</div><img src="./static/images/gallery/factors/robot/background.png" width="100%" alt="Robot in a science museum exhibit"></div>
+          <div class="image-container"><div class="caption">Object Removal</div><img src="./static/images/gallery/factors/robot/removal.png" width="100%" alt="Scene with the robot removed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4" style="text-align: center;">Dataset Construction</h2>
+        <div class="content has-text-justified">
+          <p>
+            A vision-language model first profiles each source image, then proposes edit targets and prompts for four edit families. An image-editing model generates candidate edits, which are quality-controlled and filtered to form the final benchmark.
+          </p>
+        </div>
+        <div class="image-area">
+          <img src="./static/images/pipeline.png" alt="EEG-EditBench dataset construction pipeline" width="100%">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4" style="text-align: center;">Acknowledgements</h2>
+        <div class="content has-text-justified">
+          <p>
+            EEG-EditBench is built on the <a href="https://www.alegifford.com/projects/eeg_dataset/">THINGS-EEG2 project</a>. The recordings can be downloaded from the <a href="https://osf.io/3jk45/">official OSF repository</a>.
+          </p>
+          <p>We thank the authors of the following open-source projects:</p>
+          <ul>
+            <li><a href="https://github.com/eeyhsong/NICE-EEG">NICE</a></li>
+            <li><a href="https://github.com/leeh2213/MB2C">MB2C</a></li>
+            <li><a href="https://github.com/dongyangli-del/EEG_Image_decode">ATM</a></li>
+            <li><a href="https://github.com/HaitaoWuTJU/Uncertainty-aware-Blur-Prior">UBP</a></li>
+            <li><a href="https://github.com/LukunWuXDU/ATS">ATS</a></li>
+            <li><a href="https://github.com/ssshamiii/Brain-HIVE">Brain-HIVE</a></li>
+            <li><a href="https://github.com/SangMin316/HyFI">HyFI</a></li>
+            <li><a href="https://github.com/feroooooo/NeuroBridge">NeuroBridge</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-4">Citation</h2>
+    <pre class="selectable"><code>@misc{zhang2026eegeditbench,
+  title         = {EEG-EditBench: Probing Visual Information in EEG--Image Retrieval Models with Controlled Image Edits},
+  author        = {Kaifan Zhang and Lihuo He and Yuqi Ji and Junjie Ke and Lukun Wu and Tianhao You and Xinbo Gao},
+  year          = {2026},
+  eprint        = {2607.27857},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2607.27857}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://arxiv.org/abs/2607.27857" target="_blank" rel="noopener noreferrer" aria-label="EEG-EditBench paper on arXiv"><i class="fas fa-file-pdf"></i></a>
+      <a class="icon-link" href="https://github.com/XiaoZhangYES/EEG-EditBench" target="_blank" rel="noopener noreferrer" aria-label="EEG-EditBench code on GitHub"><i class="fab fa-github"></i></a>
+    </div>
+    <div class="columns is-centered">
+      <div class="content">
+        <p>
+          The template is borrowed from <a href="https://github.com/DepthAnything/Depth-Anything-V2">Depth Anything V2</a> and <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

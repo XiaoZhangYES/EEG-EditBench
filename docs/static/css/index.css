@@ -1,0 +1,76 @@
+body {
+  font-family: "Noto Sans", sans-serif;
+}
+
+.footer .icon-link {
+  margin: 0 0.25rem;
+  color: #000;
+  font-size: 25px;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.teaser {
+  font-family: "Google Sans", sans-serif;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.publication-title,
+.publication-authors {
+  font-family: "Google Sans", sans-serif;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.results-carousel {
+  width: 70%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  width: 90%;
+  height: auto;
+  margin: 10px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.results-carousel .slider-pagination {
+  position: absolute;
+  bottom: -4px;
+}
+
+.gif-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.caption {
+  min-height: 30px;
+  text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .results-carousel {
+    width: 100%;
+  }
+
+  .gif-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

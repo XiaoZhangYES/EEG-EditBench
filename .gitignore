@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# The complete image package is distributed separately from Git history.
+data/images/
+release/*.zip
+
+# Local model files and generated runs.
+models/
+outputs/
+tmp/

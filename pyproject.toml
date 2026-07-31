@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eeg-editbench"
+version = "0.1.0"
+description = "Dataset construction and evaluation tools for EEG-EditBench"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.2"]
+construction = [
+  "accelerate>=1.0",
+  "diffusers>=0.37",
+  "pillow>=10",
+  "torch>=2.4",
+  "transformers>=4.45",
+]
+
+[project.scripts]
+eeg-editbench-build = "construction.cli:main"
+eeg-editbench-build-manifest = "construction.manifest:main"
+eeg-editbench-build-images = "construction.image_editing:main"
+eeg-editbench-evaluate = "evaluation.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/eeg-editbench/prompts" = ["prompts/*.md"]
+"share/eeg-editbench/prompts/edit_prompt_generation" = ["prompts/edit_prompt_generation/*.md"]
+"share/eeg-editbench/prompts/retry" = ["prompts/retry/*.md"]
+"share/eeg-editbench/prompts/target_generation" = ["prompts/target_generation/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
